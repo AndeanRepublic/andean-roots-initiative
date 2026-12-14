@@ -1,0 +1,214 @@
+---
+import Copy from '@styersonh/odyssey-motion/copy/astro';
+import Reveal from '@styersonh/odyssey-motion/reveal/astro';
+import ChakanaIcon from '../../icons/chakanaIcon.astro';
+import type { Locale } from '../../i18n/locales';
+import { getLocalizedPath, useTranslations } from '../../i18n/utils';
+import { cn } from '../../cn';
+
+type LegalDoc = 'terms' | 'privacy';
+
+interface Props {
+  lang: Locale;
+  doc: LegalDoc;
+}
+
+const { lang, doc } = Astro.props;
+const t = useTranslations(lang);
+const legal = t.legal;
+const content = doc === 'terms' ? t.termsPage.content : t.privacyPage.content;
+const sectionId = (number: string) => `${doc}-section-${number}`;
+---
+
+<section class="tb:px-6 dk:px-16 dk:py-28 bg-white px-4 py-16" data-legal-page>
+  <div
+    class="dk:grid dk:grid-cols-[18rem_minmax(0,46rem)] dk:justify-center dk:gap-24 mx-auto w-full max-w-328"
+  >
+    <!-- Desktop: sticky index -->
+    <aside class="dk:block hidden">
+      <nav class="sticky top-32 flex flex-col gap-6" aria-label={legal.tocTitle}>
+        <p class="body-sm-l font-semibold tracking-[0.2em] text-black/40 uppercase">
+          {legal.tocTitle}
+        </p>
+        <ol class="flex flex-col gap-2">
+          {
+            content.sections.map((section) => (
+              <li>
+                <a
+                  href={`#${sectionId(section.number)}`}
+                  class="body-sm-l data-active:text-main block text-black/40 transition-colors duration-300 hover:text-black data-active:font-semibold"
+                  data-legal-toc-link={sectionId(section.number)}
+                >
+                  {section.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </aside>
+
+    <!-- Document -->
+    <div class="flex flex-col">
+      <header class="flex flex-col gap-10 pb-14">
+        <div class="body-sm-l flex flex-wrap items-center justify-between gap-4">
+          <nav aria-label={legal.navAriaLabel}>
+            <ul class="flex flex-wrap gap-x-6 gap-y-2">
+              {
+                legal.tabs.map((tab) => {
+                  const active = tab.slug === doc;
+                  return (
+                    <li>
+                      <a
+                        href={getLocalizedPath(lang, tab.slug)}
+                        aria-current={active ? 'page' : undefined}
+                        class={cn(
+                          'border-b pb-1 transition-colors',
+                          active
+                            ? 'border-main text-black'
+                            : 'border-transparent text-black/40 hover:text-black',
+                        )}
+                      >
+                        {tab.label}
+                      </a>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </nav>
+          <p class="text-black/40">{content.lastUpdated}</p>
+        </div>
+
+        <Copy
+          variant="slideFromBottom"
+          type="lines"
+          ease="power3.out"
+          duration={0.9}
+          stagger={0.08}
+          animateOnScroll={true}
+          start="top 85%"
+          class="w-full"
+        >
+          <p class="dk:text-[1.75rem] text-[1.375rem] leading-[1.45] font-light text-black">
+            {content.intro}
+          </p>
+        </Copy>
+
+        <!-- Mobile index -->
+        <details class="group dk:hidden border-y border-black/10">
+          <summary
+            class="body-md-sb flex cursor-pointer list-none items-center justify-between py-4 text-black [&::-webkit-details-marker]:hidden"
+          >
+            {legal.tocTitle}
+            <span
+              class="text-main text-[1.25rem] transition-transform group-open:rotate-45"
+              aria-hidden="true">+</span
+            >
+          </summary>
+          <ol class="flex flex-col gap-2 pb-5">
+            {
+              content.sections.map((section) => (
+                <li>
+                  <a
+                    href={`#${sectionId(section.number)}`}
+                    class="body-sm-l flex gap-3 text-black/60"
+                    data-legal-anchor
+                  >
+                    <span class="text-main tabular-nums">{section.number}</span>
+                    {section.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </details>
+      </header>
+
+      <div data-legal-sections>
+        {
+          content.sections.map((section) => (
+            <article
+              id={sectionId(section.number)}
+              class="border-t border-black/10 py-12"
+              data-legal-section
+            >
+              <Reveal
+                from="bottom"
+                ease="power3.out"
+                duration={0.7}
+                stagger={0.06}
+                distance={24}
+                animateOnScroll={true}
+                start="top 88%"
+                class="flex flex-col gap-5"
+              >
+                <h2 class="heading-sm-sb flex items-baseline gap-4 text-black">
+                  <span class="font-manrope text-main text-[1rem] font-semibold tracking-[0.1em] tabular-nums">
+                    {section.number}
+                  </span>
+                  {section.title}
+                </h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p class="body-md-l leading-[1.75] text-black/65">{paragraph}</p>
+                ))}
+                {section.items && section.items.length > 0 && (
+                  <ul class="flex flex-col gap-3">
+                    {section.items.map((item) => (
+                      <li class="body-md-l flex gap-4 leading-[1.75] text-black/65">
+                        <ChakanaIcon class="mt-[0.45em] size-3 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {section.link && (
+                  <a
+                    href={getLocalizedPath(lang, section.link.slug)}
+                    class="body-md-sb text-main w-fit underline underline-offset-4"
+                  >
+                    {section.link.label} →
+                  </a>
+                )}
+              </Reveal>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Closing -->
+      <div class="relative border-t border-black/10 pt-16">
+        <ChakanaIcon
+          class="dk:block pointer-events-none absolute right-0 bottom-0 hidden size-40 opacity-15"
+        />
+        <Reveal
+          from="bottom"
+          ease="power3.out"
+          duration={0.8}
+          stagger={0.1}
+          distance={24}
+          animateOnScroll={true}
+          start="top 90%"
+          class="relative flex flex-col gap-4"
+        >
+          <p class="font-fredericka text-main dk:text-[4rem] text-[2.75rem] leading-none">
+            {legal.closingTitle}
+          </p>
+          <p class="body-md-l text-black/65">{legal.contactText}</p>
+          <a
+            href={`mailto:${legal.contactEmail}`}
+            class="dk:text-[1.75rem] border-main/40 hover:border-main w-fit border-b pb-1 text-[1.25rem] font-light text-black transition-colors"
+          >
+            {legal.contactEmail}
+          </a>
+        </Reveal>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initLegalPage } from './animation';
+
+  document.addEventListener('astro:page-load', initLegalPage);
+</script>

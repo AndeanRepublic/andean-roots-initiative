@@ -7,7 +7,7 @@ import PhoneIcon from '../../../../icons/PhoneIcon.astro';
 import UpRightArrowIcon from '../../../../icons/UpRightArrowIcon.astro';
 import type { Locale } from '../../../../i18n/locales';
 import { DEFAULT_LOCALE } from '../../../../i18n/locales';
-import { useTranslations } from '../../../../i18n/utils';
+import { getLocalizedPath, useTranslations } from '../../../../i18n/utils';
 
 interface Props {
   lang?: Locale;
@@ -23,7 +23,7 @@ const cf = t.contactPage.form;
     class="dk:flex-row dk:items-stretch dk:justify-center dk:gap-6 mx-auto flex w-full max-w-328 flex-col gap-6"
   >
     <div
-      class="bg-light dk:max-w-132.5 dk:h-full flex w-full flex-col gap-8 rounded-20px p-6"
+      class="bg-light dk:max-w-132.5 dk:h-full rounded-20px flex w-full flex-col gap-8 p-6"
       data-contact-form-card
     >
       <Copy
@@ -67,7 +67,7 @@ const cf = t.contactPage.form;
               autocomplete="name"
               required
               placeholder={cf.fullNamePlaceholder}
-              class="body-md-l text-black placeholder:text-gray rounded-sm bg-white p-2.5 outline-none"
+              class="body-md-l placeholder:text-gray rounded-sm bg-white p-2.5 text-black outline-none"
             />
           </label>
 
@@ -79,7 +79,7 @@ const cf = t.contactPage.form;
               autocomplete="email"
               required
               placeholder={cf.emailPlaceholder}
-              class="body-md-l text-black placeholder:text-gray rounded-sm bg-white p-2.5 outline-none"
+              class="body-md-l placeholder:text-gray rounded-sm bg-white p-2.5 text-black outline-none"
             />
           </label>
 
@@ -90,7 +90,7 @@ const cf = t.contactPage.form;
               type="tel"
               autocomplete="tel"
               placeholder={cf.phonePlaceholder}
-              class="body-md-l text-black placeholder:text-gray rounded-sm bg-white p-2.5 outline-none"
+              class="body-md-l placeholder:text-gray rounded-sm bg-white p-2.5 text-black outline-none"
             />
           </label>
 
@@ -100,7 +100,7 @@ const cf = t.contactPage.form;
               name="message"
               required
               placeholder={cf.messagePlaceholder}
-              class="body-md-l text-black placeholder:text-gray min-h-32.25 resize-none rounded-sm bg-white p-2.5 outline-none"
+              class="body-md-l placeholder:text-gray min-h-32.25 resize-none rounded-sm bg-white p-2.5 text-black outline-none"
             ></textarea>
           </label>
         </Reveal>
@@ -122,24 +122,35 @@ const cf = t.contactPage.form;
           animateOnScroll={true}
           start="top 80%"
           trigger="[data-contact-form-card]"
-          class="self-start"
+          class="flex flex-col gap-4 self-start"
         >
           <button
             type="submit"
             data-contact-form-submit
-            class="bg-main gap-4 rounded-full py-2 pr-2 pl-6 text-white inline-flex w-auto shrink-0 cursor-pointer items-center self-start disabled:cursor-not-allowed disabled:opacity-40"
+            class="bg-main inline-flex w-auto shrink-0 cursor-pointer items-center gap-4 self-start rounded-full py-2 pr-2 pl-6 text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <span class="body-md-sb text-white" data-contact-form-submit-label>{cf.submitLabel}</span>
+            <span class="body-md-sb text-white" data-contact-form-submit-label
+              >{cf.submitLabel}</span
+            >
             <span class="flex items-center justify-center rounded-full bg-white p-2">
-              <UpRightArrowIcon class="size-5 text-main" />
+              <UpRightArrowIcon class="text-main size-5" />
             </span>
           </button>
+          <p class="body-sm-l text-black/60">
+            {cf.privacyNotice}{' '}
+            <a
+              href={getLocalizedPath(lang, 'privacy')}
+              class="text-main underline underline-offset-4"
+            >
+              {cf.privacyNoticeLink}
+            </a>
+          </p>
         </Reveal>
       </form>
     </div>
 
     <div class="dk:max-w-132.5 flex w-full flex-col gap-6">
-      <div class="dk:h-126 h-70 overflow-hidden rounded-20px">
+      <div class="dk:h-126 rounded-20px h-70 overflow-hidden">
         <ImageReveal
           variant="clipPathZoomOut"
           directionTo="left"
@@ -171,14 +182,14 @@ const cf = t.contactPage.form;
         start="top 85%"
         class="w-full"
       >
-        <div class="bg-light flex flex-col gap-4 rounded-20px p-6">
-          <a href={cf.phoneHref} class="gap-4 inline-flex items-end">
+        <div class="bg-light rounded-20px flex flex-col gap-4 p-6">
+          <a href={cf.phoneHref} class="inline-flex items-end gap-4">
             <PhoneIcon class="size-9 text-black" />
             <span class="font-manrope text-[1.25rem] leading-normal font-light text-black">
               {cf.phone}
             </span>
           </a>
-          <a href={cf.emailHref} class="gap-4 inline-flex items-start">
+          <a href={cf.emailHref} class="inline-flex items-start gap-4">
             <MailIcon class="size-9 text-black" />
             <span class="font-manrope text-[1.25rem] leading-normal font-light text-black">
               {cf.email}
@@ -294,4 +305,3 @@ const cf = t.contactPage.form;
     });
   }
 </script>
-

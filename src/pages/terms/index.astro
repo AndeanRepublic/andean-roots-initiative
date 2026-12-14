@@ -3,17 +3,17 @@ import { DEFAULT_LOCALE } from '../../i18n/locales';
 import { useTranslations } from '../../i18n/utils';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header/index.astro';
-import TermsHeroSection from './_components/TermsHeroSection/index.astro';
-import TermsContent from './_components/TermsContent/index.astro';
+import LegalHero from '../../components/LegalPage/LegalHero.astro';
+import LegalPage from '../../components/LegalPage/index.astro';
 import Footer from '../../components/Footer/index.astro';
 
 const lang = DEFAULT_LOCALE;
-const t = useTranslations(lang);
+const { meta } = useTranslations(lang).termsPage;
 ---
 
-<Layout lang={lang} title={t.termsPage.meta.title} description={t.termsPage.meta.description}>
+<Layout lang={lang} title={meta.title} description={meta.description}>
   <Header lang={lang} />
-  <TermsHeroSection lang={lang} />
-  <TermsContent lang={lang} />
+  <LegalHero lang={lang} doc="terms" />
+  <LegalPage lang={lang} doc="terms" />
   <Footer lang={lang} />
 </Layout>

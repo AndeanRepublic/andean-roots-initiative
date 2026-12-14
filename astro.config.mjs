@@ -9,6 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://www.andeanrootsinitiative.org',
   // Vercel needs this adapter (not @astrojs/node standalone) or the deployment returns 404.
   // adapter: vercel(),
   adapter: node({

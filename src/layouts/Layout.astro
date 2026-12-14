@@ -3,6 +3,7 @@ import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import type { Locale } from '../i18n/locales';
 import { DEFAULT_LOCALE } from '../i18n/locales';
+import { useTranslations } from '../i18n/utils';
 import '../styles/global.css';
 
 interface Props {
@@ -11,19 +12,22 @@ interface Props {
   lang?: Locale;
 }
 
-const {
-  title = 'Andean Roots Initiative',
-  description = 'Astro + TypeScript + Tailwind + GSAP',
-  lang = DEFAULT_LOCALE,
-} = Astro.props;
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { site } = useTranslations(lang);
+const title = Astro.props.title ?? site.name;
+const description = Astro.props.description ?? site.description;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const ogImageUrl = new URL('/og-image.jpg', Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#9b7627" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,8 +36,22 @@ const {
     />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalUrl} />
     <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <Font cssVariable="--font-skrawk-serif" preload />
     <!--
       Mobile menu: mark pending close before first paint so the overlay keeps

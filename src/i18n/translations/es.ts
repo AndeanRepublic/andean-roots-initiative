@@ -1,6 +1,26 @@
 import type { AboutTagIconKey, ContactSocialPlatform } from '../types';
 
 const es = {
+  site: {
+    name: 'Andean Roots Initiative',
+    description:
+      'Fortalecemos comunidades andinas con educación, innovación y acceso a oportunidades económicas sostenibles.',
+    ogLocale: 'es_PE',
+    ogImageAlt: 'Logo de Andean Roots Initiative sobre un retrato andino',
+  },
+
+  legal: {
+    navAriaLabel: 'Documentos legales',
+    tabs: [
+      { label: 'Términos y condiciones', slug: 'terms' },
+      { label: 'Política de privacidad', slug: 'privacy' },
+    ],
+    tocTitle: 'Contenido',
+    closingTitle: '¿Dudas?',
+    contactText: 'Escríbenos y una persona del equipo te responderá.',
+    contactEmail: 'hola@andeanrootsinitiative.org',
+  },
+
   common: {
     socialLinks: [
       {
@@ -230,12 +250,15 @@ const es = {
     ],
     supportTitle: 'Soporte',
     supportLinks: [
-      { label: 'Política de privacidad', href: '#' },
+      { label: 'Política de privacidad', slug: 'privacy' },
       { label: 'Términos y condiciones', slug: 'terms' },
     ],
     contactsTitle: 'Contacto',
     contacts: {
-      email: { label: 'hello@onearth.com', href: 'mailto:hello@onearth.com' },
+      email: {
+        label: 'hola@andeanrootsinitiative.org',
+        href: 'mailto:hola@andeanrootsinitiative.org',
+      },
       phone: { label: '(123) 456-7890', href: 'tel:+11234567890' },
     },
     socialLinks: [
@@ -554,8 +577,10 @@ const es = {
           kind: 'email' as const,
           title: 'Escríbenos',
           lines: [
-            { text: 'contacto@andeanroots.org', href: 'mailto:contacto@andeanroots.org' },
-            { text: 'hola@andeanroots.org', href: 'mailto:hola@andeanroots.org' },
+            {
+              text: 'hola@andeanrootsinitiative.org',
+              href: 'mailto:hola@andeanrootsinitiative.org',
+            },
           ],
         },
       ],
@@ -581,8 +606,10 @@ const es = {
       imageAlt: 'Artesanos andinos trabajando lana de colores',
       phone: '+51 943 223 123',
       phoneHref: 'tel:+51943223123',
-      email: 'hola@andeanroots.org',
-      emailHref: 'mailto:hola@andeanroots.org',
+      email: 'hola@andeanrootsinitiative.org',
+      emailHref: 'mailto:hola@andeanrootsinitiative.org',
+      privacyNotice: 'Al enviar el formulario aceptas nuestra',
+      privacyNoticeLink: 'Política de privacidad',
     },
     faq: {
       titleTop: 'Tienes preguntas?',
@@ -694,32 +721,33 @@ const es = {
           number: '05',
           title: 'Donaciones',
           paragraphs: [
-            'Las donaciones realizadas a través del sitio son voluntarias y, como norma general, no reembolsables, salvo error técnico o cargo duplicado debidamente verificado. Son procesadas de forma segura a través de PayPal; Andean Roots Initiative no almacena datos financieros del donante.',
-            'Los fondos recibidos se destinan exclusivamente al financiamiento de los programas y operaciones de la organización. Andean Roots Initiative emitirá acuse de recibo al correo electrónico registrado durante el proceso de donación. Para consultas, escríbanos a contacto@andeanroots.org.',
+            'Las donaciones realizadas a través del sitio son voluntarias y, como norma general, no reembolsables, salvo error técnico o cargo duplicado debidamente verificado. Se procesan de forma segura a través de PayPal, en dólares estadounidenses (USD); Andean Roots Initiative nunca recibe ni almacena los datos de tu tarjeta o cuenta bancaria.',
+            'El comprobante de tu donación lo envía PayPal al correo asociado a tu cuenta de PayPal; el sitio no envía un acuse de recibo propio. Los fondos recibidos se destinan exclusivamente al financiamiento de los programas y operaciones de la organización. Para consultas sobre una donación, escríbenos a hola@andeanrootsinitiative.org.',
           ],
         },
         {
           number: '06',
           title: 'Comunicaciones y formulario de contacto',
           paragraphs: [
-            'Los datos proporcionados a través del formulario de contacto serán utilizados exclusivamente para responder a su consulta y no serán cedidos a terceros sin su consentimiento previo, salvo obligación legal.',
-            'Al enviar el formulario, el usuario acepta que Andean Roots Initiative pueda comunicarse con él mediante el correo electrónico facilitado para dar respuesta a su solicitud.',
+            'Los datos que nos envías por el formulario de contacto se usan solo para responder tu consulta. No los vendemos ni los cedemos a terceros para sus propios fines: únicamente pasan por los proveedores que necesitamos para operar, como el servicio de envío de correo electrónico que nos entrega tus mensajes, tal como se detalla en la Política de privacidad.',
+            'Al enviar el formulario aceptas que Andean Roots Initiative se comunique contigo a través del correo electrónico que nos facilitaste para atender tu solicitud.',
           ],
         },
         {
           number: '07',
           title: 'Protección de datos personales',
           paragraphs: [
-            'En cumplimiento de la Ley N° 29733 (Ley de Protección de Datos Personales del Perú) y su Reglamento aprobado por Decreto Supremo N° 003-2013-JUS, Andean Roots Initiative informa que los datos personales recopilados —nombre, correo electrónico y otros voluntariamente proporcionados— son incorporados a un banco de datos de titularidad de la organización.',
-            'Serán tratados con la finalidad de gestionar donaciones, responder consultas y, en su caso, enviar información sobre actividades y programas previa aceptación del usuario. El titular podrá ejercer sus derechos de acceso, rectificación, cancelación, oposición y revocación escribiendo a: contacto@andeanroots.org.',
+            'En cumplimiento de la Ley N° 29733, Ley de Protección de Datos Personales, y su Reglamento aprobado por Decreto Supremo N° 016-2024-JUS, Andean Roots Initiative informa que los datos personales que proporcionas voluntariamente —como tu nombre, correo electrónico y teléfono— se incorporan a un banco de datos de titularidad de la organización.',
+            'Se tratan únicamente para responder tus consultas y gestionar tus donaciones. Puedes ejercer tus derechos de acceso, rectificación, cancelación, oposición y revocación escribiendo a hola@andeanrootsinitiative.org.',
           ],
+          link: { label: 'Lee nuestra Política de privacidad', slug: 'privacy' },
         },
         {
           number: '08',
           title: 'Cookies',
           paragraphs: [
-            'El sitio puede utilizar cookies y tecnologías similares para mejorar la experiencia del usuario, analizar el tráfico y personalizar el contenido. El usuario puede configurar su navegador para rechazar las cookies; sin embargo, esto podría afectar algunas funcionalidades del sitio.',
-            'Al continuar navegando, el usuario acepta el uso de cookies conforme a la presente política.',
+            'El sitio no utiliza cookies de publicidad, de análisis de tráfico ni de seguimiento. Solo guarda en tu navegador un dato técnico temporal, el estado del menú al navegar entre páginas, que se borra al cerrar la pestaña.',
+            'Si abres el formulario de donación, se carga el servicio de pago de PayPal, que utiliza sus propias cookies para procesar el pago de forma segura, conforme a su propia política de privacidad. Puedes configurar tu navegador para bloquear cookies, aunque esto podría impedir completar una donación.',
           ],
         },
         {
@@ -757,10 +785,146 @@ const es = {
             'Para cualquier consulta o aclaración relacionada con estos Términos, puede comunicarse con nosotros en:',
           ],
           items: [
-            'Correo electrónico: contacto@andeanroots.org',
+            'Correo electrónico: hola@andeanrootsinitiative.org',
             'Dirección: Cusco, Perú',
             'Teléfono: +51 984 000 000',
           ],
+        },
+      ],
+    },
+  },
+
+  privacyPage: {
+    meta: {
+      title: 'Política de privacidad | Andean Roots Initiative',
+      description:
+        'Cómo Andean Roots Initiative recopila, usa y protege tus datos personales, y cómo ejercer tus derechos.',
+    },
+    hero: {
+      title: 'Política de privacidad',
+      backgroundImageSrc: '/about-assets/hero/hero-img.png',
+      backgroundImageAlt: 'Comunidad andina en paisaje rural',
+      breadcrumbAriaLabel: 'Ruta de navegación',
+      breadcrumb: [
+        { label: 'Home', slug: 'Home' },
+        { label: 'Política de privacidad', slug: 'privacy', current: true },
+      ],
+    },
+    content: {
+      lastUpdated: 'Última actualización: 14 de diciembre de 2026',
+      intro:
+        'Tu confianza es parte de nuestra raíz. Esta política explica qué datos personales recopilamos cuando visitas nuestro sitio, nos escribes o haces una donación, para qué los usamos y cómo puedes ejercer tus derechos.',
+      sections: [
+        {
+          number: '01',
+          title: 'Responsable del tratamiento',
+          paragraphs: [
+            'El responsable de tus datos personales es Andean Roots Initiative, organización sin fines de lucro con sede en Cusco, Perú. Para cualquier asunto relacionado con tu privacidad puedes escribirnos a hola@andeanrootsinitiative.org.',
+          ],
+        },
+        {
+          number: '02',
+          title: 'Qué datos recopilamos',
+          paragraphs: [
+            'Recopilamos solo los datos que tú nos das o que son necesarios para que el sitio funcione:',
+          ],
+          items: [
+            'Formulario de contacto: nombre, correo electrónico, teléfono (opcional), motivo de la consulta y tu mensaje.',
+            'Donaciones: PayPal procesa el pago. Podemos recibir tu nombre, correo y el monto donado, pero nunca los datos de tu tarjeta o cuenta bancaria.',
+            'Datos técnicos: dirección IP, tipo de navegador y registros del servidor, que se usan solo por seguridad y para el funcionamiento del sitio.',
+          ],
+        },
+        {
+          number: '03',
+          title: 'Para qué usamos tus datos',
+          paragraphs: ['Tratamos tus datos únicamente con estas finalidades:'],
+          items: [
+            'Responder tus consultas y dar seguimiento a tu solicitud.',
+            'Gestionar tus donaciones y atender tus consultas sobre ellas.',
+            'Proteger el sitio frente a spam, fraude o accesos no autorizados.',
+          ],
+        },
+        {
+          number: '04',
+          title: 'Base legal',
+          paragraphs: [
+            'Tratamos tus datos conforme a la Ley N° 29733, Ley de Protección de Datos Personales, y su Reglamento. La base del tratamiento es tu consentimiento al enviar el formulario o realizar una donación, la atención de la relación que inicias con nosotros y el cumplimiento de obligaciones legales, contables y tributarias.',
+          ],
+        },
+        {
+          number: '05',
+          title: 'Con quién los compartimos',
+          paragraphs: [
+            'No vendemos, alquilamos ni cedemos tus datos personales. Solo los comparten con nosotros los proveedores que necesitamos para operar, y únicamente en lo indispensable:',
+          ],
+          items: [
+            'Alojamiento del sitio web (servidores en la nube).',
+            'Servicio de envío de correo electrónico para entregarnos los mensajes del formulario.',
+            'PayPal, para el procesamiento seguro de las donaciones.',
+          ],
+        },
+        {
+          number: '06',
+          title: 'Transferencias internacionales',
+          paragraphs: [
+            'Algunos de estos proveedores pueden almacenar o procesar datos fuera del Perú, por ejemplo en Estados Unidos. En esos casos exigimos que cuenten con medidas de seguridad adecuadas y que traten los datos solo para prestarnos su servicio.',
+          ],
+        },
+        {
+          number: '07',
+          title: 'Cuánto tiempo los conservamos',
+          paragraphs: [
+            'Conservamos los mensajes de contacto mientras sean necesarios para atender tu solicitud y hasta un máximo de dos años. Los datos vinculados a donaciones se guardan durante el plazo que exigen las normas contables y tributarias. Después, los eliminamos o los anonimizamos.',
+          ],
+        },
+        {
+          number: '08',
+          title: 'Tus derechos',
+          paragraphs: [
+            'Como titular de tus datos puedes ejercer en cualquier momento, y de forma gratuita, los siguientes derechos escribiendo a hola@andeanrootsinitiative.org:',
+          ],
+          items: [
+            'Acceso: saber qué datos tuyos tenemos y cómo los usamos.',
+            'Rectificación: corregir datos inexactos o incompletos.',
+            'Cancelación: pedir que eliminemos tus datos.',
+            'Oposición: oponerte a un uso concreto de tus datos.',
+            'Revocación: retirar el consentimiento que nos diste.',
+          ],
+        },
+        {
+          number: '09',
+          title: 'Cookies y almacenamiento local',
+          paragraphs: [
+            'No usamos cookies de publicidad, de análisis ni de seguimiento. El sitio solo guarda en tu navegador un dato técnico temporal, el estado del menú durante la navegación, que se borra al cerrar la pestaña.',
+            'Si abres el formulario de donación, PayPal carga su servicio de pago, que utiliza sus propias cookies conforme a su política de privacidad. Puedes bloquear las cookies desde la configuración de tu navegador, aunque eso podría impedir completar una donación.',
+          ],
+        },
+        {
+          number: '10',
+          title: 'Seguridad',
+          paragraphs: [
+            'Protegemos tus datos con conexión cifrada (HTTPS), filtros contra mensajes automatizados y acceso restringido a la información. Ningún sistema es infalible, pero revisamos estas medidas de forma periódica.',
+          ],
+        },
+        {
+          number: '11',
+          title: 'Menores de edad',
+          paragraphs: [
+            'Nuestro sitio no está dirigido a menores de 14 años y no recopilamos sus datos a sabiendas. Si crees que un menor nos envió información personal, escríbenos y la eliminaremos.',
+          ],
+        },
+        {
+          number: '12',
+          title: 'Cambios a esta política',
+          paragraphs: [
+            'Podemos actualizar esta política para reflejar cambios en nuestras prácticas o en la ley. Publicaremos siempre la versión vigente en esta página, con su fecha de actualización.',
+          ],
+        },
+        {
+          number: '13',
+          title: 'Contacto',
+          paragraphs: ['Si tienes preguntas sobre esta política o sobre tus datos, contáctanos:'],
+          items: ['Correo electrónico: hola@andeanrootsinitiative.org', 'Dirección: Cusco, Perú'],
         },
       ],
     },

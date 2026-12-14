@@ -2,6 +2,26 @@ import type { Translations } from './es';
 import type { ContactSocialPlatform } from '../types';
 
 const en: Translations = {
+  site: {
+    name: 'Andean Roots Initiative',
+    description:
+      'We strengthen Andean communities through education, innovation and access to sustainable economic opportunities.',
+    ogLocale: 'en_US',
+    ogImageAlt: 'Andean Roots Initiative logo over an Andean portrait',
+  },
+
+  legal: {
+    navAriaLabel: 'Legal documents',
+    tabs: [
+      { label: 'Terms and conditions', slug: 'terms' },
+      { label: 'Privacy policy', slug: 'privacy' },
+    ],
+    tocTitle: 'Contents',
+    closingTitle: 'Questions?',
+    contactText: 'Write to us and someone from the team will reply personally.',
+    contactEmail: 'hola@andeanrootsinitiative.org',
+  },
+
   common: {
     socialLinks: [
       {
@@ -231,12 +251,15 @@ const en: Translations = {
     ],
     supportTitle: 'Support',
     supportLinks: [
-      { label: 'Privacy policy', href: '#' },
+      { label: 'Privacy policy', slug: 'privacy' },
       { label: 'Terms and conditions', slug: 'terms' },
     ],
     contactsTitle: 'Contact',
     contacts: {
-      email: { label: 'hello@onearth.com', href: 'mailto:hello@onearth.com' },
+      email: {
+        label: 'hola@andeanrootsinitiative.org',
+        href: 'mailto:hola@andeanrootsinitiative.org',
+      },
       phone: { label: '(123) 456-7890', href: 'tel:+11234567890' },
     },
     socialLinks: [
@@ -551,8 +574,10 @@ const en: Translations = {
           kind: 'email' as const,
           title: 'Write to us',
           lines: [
-            { text: 'contacto@andeanroots.org', href: 'mailto:contacto@andeanroots.org' },
-            { text: 'hola@andeanroots.org', href: 'mailto:hola@andeanroots.org' },
+            {
+              text: 'hola@andeanrootsinitiative.org',
+              href: 'mailto:hola@andeanrootsinitiative.org',
+            },
           ],
         },
       ],
@@ -577,8 +602,10 @@ const en: Translations = {
       imageAlt: 'Andean artisans working with colorful yarn',
       phone: '+51 943 223 123',
       phoneHref: 'tel:+51943223123',
-      email: 'hola@andeanroots.org',
-      emailHref: 'mailto:hola@andeanroots.org',
+      email: 'hola@andeanrootsinitiative.org',
+      emailHref: 'mailto:hola@andeanrootsinitiative.org',
+      privacyNotice: 'By submitting this form you accept our',
+      privacyNoticeLink: 'Privacy policy',
     },
     faq: {
       titleTop: 'Have questions?',
@@ -690,32 +717,33 @@ const en: Translations = {
           number: '05',
           title: 'Donations',
           paragraphs: [
-            'Donations made through the site are voluntary and, as a general rule, non-refundable, except in cases of verified technical errors or duplicate charges. They are processed securely through PayPal; Andean Roots Initiative does not store donor financial data.',
-            "Funds received are exclusively allocated to financing the organization's programs and operations. Andean Roots Initiative will send an acknowledgment to the email address registered during the donation process. For inquiries, contact us at contacto@andeanroots.org.",
+            'Donations made through the site are voluntary and, as a general rule, non-refundable, except in cases of verified technical errors or duplicate charges. They are processed securely through PayPal, in US dollars (USD); Andean Roots Initiative never receives or stores your card or bank details.',
+            "The receipt for your donation is sent by PayPal to the email linked to your PayPal account; the site does not send its own acknowledgment. Funds received are exclusively allocated to financing the organization's programs and operations. For questions about a donation, write to us at hola@andeanrootsinitiative.org.",
           ],
         },
         {
           number: '06',
           title: 'Communications and Contact Form',
           paragraphs: [
-            'Data provided through the contact form will be used solely to respond to your inquiry and will not be shared with third parties without your prior consent, except as required by law.',
-            'By submitting the form, you consent to Andean Roots Initiative contacting you via the email address provided to address your request.',
+            'The data you send us through the contact form is used only to reply to your inquiry. We do not sell it or share it with third parties for their own purposes: it only passes through the providers we need to operate, such as the email delivery service that brings us your messages, as detailed in the Privacy policy.',
+            'By submitting the form, you agree that Andean Roots Initiative may contact you at the email address you provided in order to handle your request.',
           ],
         },
         {
           number: '07',
           title: 'Personal Data Protection',
           paragraphs: [
-            'In accordance with Law No. 29733 (Peruvian Personal Data Protection Act) and its Regulations approved by Supreme Decree No. 003-2013-JUS, Andean Roots Initiative informs that personal data collected —name, email address, and other voluntarily provided information— is incorporated into a database owned by the organization.',
-            'It will be processed to manage donations, respond to inquiries, and, with your consent, send information about activities and programs. Data subjects may exercise their rights of access, rectification, cancellation, opposition, and revocation by contacting: contacto@andeanroots.org.',
+            'In accordance with Law No. 29733, the Peruvian Personal Data Protection Law, and its Regulations approved by Supreme Decree No. 016-2024-JUS, Andean Roots Initiative informs you that the personal data you voluntarily provide —such as your name, email address and phone number— is incorporated into a database owned by the organization.',
+            'It is processed only to reply to your inquiries and manage your donations. You may exercise your rights of access, rectification, cancellation, objection and withdrawal of consent by writing to hola@andeanrootsinitiative.org.',
           ],
+          link: { label: 'Read our Privacy policy', slug: 'privacy' },
         },
         {
           number: '08',
           title: 'Cookies',
           paragraphs: [
-            'The site may use cookies and similar technologies to enhance user experience, analyze traffic, and personalize content. Users may configure their browsers to reject cookies; however, this may affect some site features.',
-            'By continuing to browse, you accept the use of cookies in accordance with this policy.',
+            'The site does not use advertising, traffic analytics or tracking cookies. It only stores one temporary technical value in your browser, the menu state while you move between pages, which is cleared when you close the tab.',
+            'If you open the donation form, PayPal’s payment service is loaded, and it uses its own cookies to process the payment securely, under its own privacy policy. You can set your browser to block cookies, although this may prevent you from completing a donation.',
           ],
         },
         {
@@ -753,10 +781,144 @@ const en: Translations = {
             'For any questions or clarifications regarding these Terms, you may contact us at:',
           ],
           items: [
-            'Email: contacto@andeanroots.org',
+            'Email: hola@andeanrootsinitiative.org',
             'Address: Cusco, Peru',
             'Phone: +51 984 000 000',
           ],
+        },
+      ],
+    },
+  },
+
+  privacyPage: {
+    meta: {
+      title: 'Privacy Policy | Andean Roots Initiative',
+      description:
+        'How Andean Roots Initiative collects, uses and protects your personal data, and how to exercise your rights.',
+    },
+    hero: {
+      title: 'Privacy Policy',
+      backgroundImageSrc: '/about-assets/hero/hero-img.png',
+      backgroundImageAlt: 'Andean community in rural landscape',
+      breadcrumbAriaLabel: 'Breadcrumb navigation',
+      breadcrumb: [
+        { label: 'Home', slug: 'Home' },
+        { label: 'Privacy Policy', slug: 'privacy', current: true },
+      ],
+    },
+    content: {
+      lastUpdated: 'Last updated: December 14, 2026',
+      intro:
+        'Your trust is part of our roots. This policy explains what personal data we collect when you visit our site, write to us or make a donation, what we use it for and how you can exercise your rights.',
+      sections: [
+        {
+          number: '01',
+          title: 'Data controller',
+          paragraphs: [
+            'The controller of your personal data is Andean Roots Initiative, a non-profit organization based in Cusco, Peru. For any privacy matter you can write to us at hola@andeanrootsinitiative.org.',
+          ],
+        },
+        {
+          number: '02',
+          title: 'What data we collect',
+          paragraphs: ['We only collect the data you give us or that the site needs to work:'],
+          items: [
+            'Contact form: name, email, phone (optional), topic of your inquiry and your message.',
+            'Donations: PayPal processes the payment. We may receive your name, email and the amount donated, but never your card or bank details.',
+            'Technical data: IP address, browser type and server logs, used only for security and to keep the site running.',
+          ],
+        },
+        {
+          number: '03',
+          title: 'What we use your data for',
+          paragraphs: ['We process your data only for these purposes:'],
+          items: [
+            'Replying to your inquiries and following up on your request.',
+            'Managing your donations and answering your questions about them.',
+            'Protecting the site against spam, fraud or unauthorized access.',
+          ],
+        },
+        {
+          number: '04',
+          title: 'Legal basis',
+          paragraphs: [
+            'We process your data in accordance with Peruvian Law No. 29733, the Personal Data Protection Law, and its Regulations. The basis for processing is your consent when you submit the form or make a donation, handling the relationship you start with us, and compliance with legal, accounting and tax obligations.',
+          ],
+        },
+        {
+          number: '05',
+          title: 'Who we share it with',
+          paragraphs: [
+            'We do not sell, rent or give away your personal data. It is only shared with the providers we need to operate, and only to the extent strictly necessary:',
+          ],
+          items: [
+            'Website hosting (cloud servers).',
+            'An email delivery service that brings us the messages sent through the form.',
+            'PayPal, for secure donation processing.',
+          ],
+        },
+        {
+          number: '06',
+          title: 'International transfers',
+          paragraphs: [
+            'Some of these providers may store or process data outside Peru, for example in the United States. In those cases we require them to have adequate security measures and to process the data only to provide their service to us.',
+          ],
+        },
+        {
+          number: '07',
+          title: 'How long we keep it',
+          paragraphs: [
+            'We keep contact messages for as long as needed to handle your request and for up to two years. Donation-related data is kept for the period required by accounting and tax rules. After that, we delete or anonymize it.',
+          ],
+        },
+        {
+          number: '08',
+          title: 'Your rights',
+          paragraphs: [
+            'As the owner of your data you can exercise the following rights at any time, free of charge, by writing to hola@andeanrootsinitiative.org:',
+          ],
+          items: [
+            'Access: know what data of yours we hold and how we use it.',
+            'Rectification: correct inaccurate or incomplete data.',
+            'Erasure: ask us to delete your data.',
+            'Objection: object to a specific use of your data.',
+            'Withdrawal: withdraw the consent you gave us.',
+          ],
+        },
+        {
+          number: '09',
+          title: 'Cookies and local storage',
+          paragraphs: [
+            'We do not use advertising, analytics or tracking cookies. The site only stores one temporary technical value in your browser, the menu state while you navigate, which is cleared when you close the tab.',
+            'If you open the donation form, PayPal loads its payment service, which uses its own cookies under its privacy policy. You can block cookies in your browser settings, although this may prevent you from completing a donation.',
+          ],
+        },
+        {
+          number: '10',
+          title: 'Security',
+          paragraphs: [
+            'We protect your data with an encrypted connection (HTTPS), filters against automated messages and restricted access to the information. No system is infallible, but we review these measures regularly.',
+          ],
+        },
+        {
+          number: '11',
+          title: 'Minors',
+          paragraphs: [
+            'Our site is not aimed at children under 14 and we do not knowingly collect their data. If you believe a minor has sent us personal information, write to us and we will delete it.',
+          ],
+        },
+        {
+          number: '12',
+          title: 'Changes to this policy',
+          paragraphs: [
+            'We may update this policy to reflect changes in our practices or in the law. The current version, with its update date, will always be published on this page.',
+          ],
+        },
+        {
+          number: '13',
+          title: 'Contact',
+          paragraphs: ['If you have questions about this policy or your data, contact us:'],
+          items: ['Email: hola@andeanrootsinitiative.org', 'Address: Cusco, Peru'],
         },
       ],
     },
